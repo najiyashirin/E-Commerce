@@ -1,0 +1,82 @@
+/* frontend/src/Pages/Signup.css */
+
+.signup-container {
+    /* Reusing styles from login for consistent layout */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    background-color: #f4f7f6;
+}
+
+.signup-form-box {
+    /* Reusing form box styling */
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.signup-form-box h1 {
+    margin-bottom: 25px;
+    color: #333;
+    font-size: 1.8rem;
+}
+
+.signup-form-box label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #555;
+    text-align: left; /* Align labels correctly */
+}
+
+.signup-form-box input[type="text"],
+.signup-form-box input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box;
+    margin-bottom: 15px; /* Spacing between inputs */
+}
+
+.signup-form-box button {
+    width: 100%;
+    padding: 12px;
+    background-color: #28a745; /* Green button for signup */
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 10px;
+}
+
+.signup-form-box button:hover {
+    background-color: #1e7e34;
+}
+
+.login-link {
+    display: block;
+    margin-top: 15px;
+    color: #007bff;
+    text-decoration: none;
+}
+
+.login-link:hover {
+    text-decoration: underline;
+}
+
+.message {
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 4px;
+    background-color: #d4edda; /* Light green background for success */
+    color: #155724; /* Dark green text */
+    border: 1px solid #c3e6cb;
+}

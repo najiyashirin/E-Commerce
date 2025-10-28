@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { signup } from "../api/userAuth";
+import "../Pages/Signup.module.css"
 
 function SignUp() {
-  const user = "Aldona";
+  const user = "Shirin";
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -15,20 +16,27 @@ function SignUp() {
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     try {
-      // const response = await axios.post("https://sample-e.onrender.com/signup", formData);
-      // const response=await api.post("/signup",formData)
       const response = await signup(formData);
-      console.log(response.data);
       
-      setMessage(response.data);
+      // ✅ SUCCESS: Extract the message from the response data object
+      setMessage(response.data.message);
+      
+      // Optional: Clear the form fields upon successful signup
+      setFormData({ name: "", email: "", password: "" }); 
+
     } catch (error) {
-      setMessage(error.response?.data || "Something went wrong");
+      // ⚠️ ERROR: Extract the message from the error response data object
+      // The backend returns { message: "Email already in use." } for errors.
+      const errorMessage = error.response?.data?.message || "Something went wrong during signup.";
+      setMessage(errorMessage);
     }
   };
+
   return (
     <>
       <h1>Welcome {user ? user : "guest"}</h1>
