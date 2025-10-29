@@ -9,13 +9,14 @@ const addProduct = async (req, res) => {
       productPrice,
       productStock,
       productCategory,
+      image:req.file.path
     });
     await product.save();
     console.log("Product Added");
     res.status(201).send("Product added successfully");
   } catch (err) {
     console.error("Error saving products", err);
-    res.status(500).send("Error saving user");
+    res.status(500).send("Error saving products");
   }
 };
 

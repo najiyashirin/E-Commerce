@@ -18,9 +18,9 @@ mongoose.connect(process.env.MONGO_URL)
 const userRouter = require("./routes/userRoutes");
 const productRouter = require("./routes/productRoutes");
 
-// API Routing Setup (Using '/api' prefix and specific resources)
-app.use("/api/users", userRouter);    // Handles /api/users/login and /api/users/signup
-app.use("/api/products", productRouter); // Handles /api/products/addproducts (protected)
+
+app.use("/users", userRouter);    
+app.use("/products", productRouter); 
 
 app.listen(process.env.PORT, () => {
   console.log(`Server running on port ${process.env.PORT}`);

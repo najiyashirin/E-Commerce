@@ -19,12 +19,15 @@ const productSchema = new mongoose.Schema({
   productCategory:{
     type:String,
   },
-  // 🔑 NEW FIELD: Link the product to the user who created it
-  user: {
-    type: mongoose.Schema.Types.ObjectId,
-    required: true, // Only logged-in users can add products
-    ref: 'User',    // References the 'User' model
+  image: {
+    type: String,
   },
+  // 🔑 NEW FIELD: Link the product to the user who created it
+  // user: {
+  //   type: mongoose.Schema.Types.ObjectId,
+  //   required: true, // Only logged-in users can add products
+  //   ref: 'User',    // References the 'User' model
+  // },
 },
 // Optional: Add timestamps for auditing (when the product was created/updated)
 {
