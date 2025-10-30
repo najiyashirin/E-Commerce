@@ -7,7 +7,7 @@ const productRoutes = express.Router();
 const productController = require("../controllers/productController");
 
 // 🔑 IMPORT the JWT protection middleware
-const { protect } = require('../middleware/authMiddleware'); // Adjust path if needed
+const { protect } = require('../middleware/authMiddleware'); 
 
 
 
